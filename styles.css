@@ -116,7 +116,7 @@ img{max-width:100%;display:block}
 .burger[aria-expanded="true"] span:last-child{transform:translateY(-8px) rotate(-45deg)}
 
 /* ---------- HERO ---------- */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:120px;padding-bottom:200px;overflow:hidden}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:120px;padding-bottom:clamp(3rem,7vh,6rem);overflow:hidden}
 .hero-bg{position:absolute;inset:0;z-index:0;
   background:
     radial-gradient(120% 90% at 78% 8%,rgba(203,168,92,.30),transparent 55%),
@@ -132,11 +132,40 @@ img{max-width:100%;display:block}
 .grain{position:absolute;inset:0;z-index:1;opacity:.05;pointer-events:none;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
 .hero-in{position:relative;z-index:2}
+
+/* ---------- HERO COLLAGE (asymmetrisch, 4 Personen) ---------- */
+.hero-collage{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;max-width:440px;margin:2.8rem auto 0}
+.hero-col{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.hero-col.b{margin-top:34px}
+.hero-tile{position:relative;overflow:hidden;
+  background-size:cover;background-position:center;background-repeat:no-repeat;
+  box-shadow:0 34px 70px -34px rgba(22,24,26,.55);
+  border:.5px solid rgba(255,255,255,.5)}
+.hero-tile::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 55%,rgba(22,24,26,.28))}
+/* Portraits (Querformat-Quellen → Bildposition auf Gesicht getrimmt) */
+.hero-tile.t1{aspect-ratio:3/4;background-image:url("assets/hero-p1.png");background-position:center 30%}
+.hero-tile.t2{aspect-ratio:4/5;background-image:url("assets/hero-p2.png");background-position:62% 28%}
+.hero-tile.t3{aspect-ratio:4/5;background-image:url("assets/hero-p3.png");background-position:58% 34%}
+.hero-tile.t4{aspect-ratio:3/4;background-image:url("assets/hero-p4.png");background-position:56% 30%}
+
+@media (min-width:1001px){
+  .hero-in{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
+    gap:clamp(2rem,4vw,4.5rem);align-items:center}
+  .hero-copy .hero-h1{font-size:clamp(2.6rem,1rem + 3.2vw,4.6rem);max-width:14ch}
+  .hero-copy .hero-lead{max-width:46ch}
+  .hero-collage{margin:0;width:100%;max-width:480px;gap:14px;justify-self:end}
+  .hero-col.b{margin-top:46px}
+}
+@media (max-width:760px){
+  .hero-collage{max-width:380px;gap:10px}
+  .hero-col.b{margin-top:24px}
+}
 .hero-h1{font-size:clamp(2.4rem,1rem + 6.4vw,6.2rem);line-height:1.02;letter-spacing:-.03em;font-weight:500;margin:0 0 1.6rem;max-width:18ch}
 .hero-lead{max-width:52ch;color:var(--graphite);font-size:clamp(1.05rem,.9rem + .7vw,1.35rem)}
 .hero-cta{display:flex;gap:1rem;flex-wrap:wrap;margin:2.2rem 0 1.4rem}
 .hero-open{font-family:var(--mono);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--antique)}
-.hero-cards{position:absolute;left:0;right:0;bottom:36px;z-index:2;display:flex;gap:18px;flex-wrap:wrap}
+.hero-cards{position:relative;z-index:2;display:flex;gap:18px;flex-wrap:wrap;margin-top:2.8rem}
 .glass-card{
   flex:1 1 220px;min-width:200px;padding:20px;
   background:rgba(246,243,238,.35);border:.5px solid rgba(255,255,255,.5);
@@ -158,8 +187,49 @@ img{max-width:100%;display:block}
 .section.tight{padding-top:clamp(3rem,2rem + 4vw,5rem)}
 .section.dark{background:var(--ink);color:var(--porcelain)}
 .section.dark .big{color:var(--porcelain)}
+
+/* Bild-Hintergrund: Auswertung (dunkel) */
+#auswertung{
+  background-image:linear-gradient(rgba(22,24,26,.82),rgba(22,24,26,.88)),url("assets/auswertung.png");
+  background-size:cover;background-position:center center;background-attachment:scroll;
+}
+/* Bild-Hintergrund: Mitgliedschaften/Preise (dunkel) */
+#preise{
+  background-image:linear-gradient(rgba(22,24,26,.80),rgba(22,24,26,.87)),url("assets/mitgliedschaften.png");
+  background-size:cover;background-position:center center;background-attachment:scroll;
+}
+/* L8 — dezentes Bildband (Zell-Wissenschaft) */
+.l8-visual{margin:2.8rem 0 .4rem;overflow:hidden;border:1px solid var(--line);position:relative}
+.l8-visual img{display:block;width:100%;height:clamp(200px,32vh,340px);object-fit:cover;object-position:center}
+/* Epigenetik — subtile Hintergrund-Textur (hell) */
+.epi-sec{position:relative;overflow:hidden}
+.epi-sec::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:url("assets/epigenetik.png") no-repeat right center;background-size:cover;opacity:.16}
+.epi-sec>.wrap{position:relative;z-index:1}
+
+/* Vollbreites Bildband (Natur) — Trenner zwischen Textsektionen */
+.imgband{
+  position:relative;width:100%;
+  min-height:clamp(300px,42vh,540px);
+  background-color:var(--oak);
+  background-image:
+    linear-gradient(180deg,rgba(22,24,26,.04),rgba(22,24,26,.20)),
+    url("assets/band-natur.png");
+  background-size:cover;
+  background-position:center 45%;
+  background-repeat:no-repeat;
+}
+/* Aussagekräftiges USP-Band (größer) nach „Der ganzheitliche Blick" */
+.imgband.usp{
+  min-height:clamp(360px,58vh,660px);
+  background-image:
+    linear-gradient(180deg,rgba(22,24,26,.06),rgba(22,24,26,.26)),
+    url("assets/band-usp.png");
+  background-position:center 40%;
+}
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:2.4rem}
 h2.big{margin-bottom:.4rem}
+.hero-h1,h2.big{text-wrap:balance;text-wrap:pretty;overflow-wrap:normal;word-break:normal;hyphens:none}
 
 /* ---------- PRINCIPLES ---------- */
 .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);margin-top:2rem}
@@ -175,15 +245,16 @@ h2.big{margin-bottom:.4rem}
 .raum-meta b{display:block;font-size:clamp(1.6rem,1rem + 2vw,2.6rem);font-weight:500;letter-spacing:-.02em;line-height:1}
 .raum-meta .mono{color:var(--antique);margin-top:.5rem;display:block}
 .gallery{display:flex;gap:8px;height:64vh;min-height:420px;margin-top:3rem;padding:0 var(--pad)}
-.slot{position:relative;flex:1;overflow:hidden;transition:flex-grow .55s var(--ease);cursor:pointer}
+.slot{position:relative;flex:1;overflow:hidden;transition:flex-grow .55s var(--ease);cursor:pointer;
+  background-color:var(--oak);background-size:cover;background-position:center;background-repeat:no-repeat}
 .slot:hover{flex-grow:3.2}
 .slot span{position:absolute;left:18px;bottom:18px;z-index:2;color:var(--porcelain);letter-spacing:.14em}
 .slot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(22,24,26,.55))}
-.slot.s1{background:linear-gradient(150deg,#cdb891,#a98f66)}
-.slot.s2{background:linear-gradient(150deg,#d8c6a6,#b49a6f)}
-.slot.s3{background:linear-gradient(150deg,#bfa77f,#8a6a2f)}
-.slot.s4{background:linear-gradient(150deg,#e0d3ba,#c1a97f)}
-.slot.s5{background:linear-gradient(150deg,#c7b490,#9c8460)}
+.slot.s1{background-image:url("assets/s1.png")}
+.slot.s2{background-image:url("assets/s2.png")}
+.slot.s3{background-image:url("assets/s3.png")}
+.slot.s4{background-image:url("assets/s4.png")}
+.slot.s5{background-image:url("assets/s5.png")}
 
 /* ---------- AUSWERTUNG (dark USP) ---------- */
 .board{display:flex;flex-wrap:wrap;gap:.6rem;margin:2.4rem 0 1rem}
@@ -514,7 +585,7 @@ body.has-cursor .cursor-glow{opacity:1}
    ============================================================ */
 html,body{overflow-x:hidden;max-width:100%}
 .eyebrow{flex-wrap:wrap}
-.big,.hero-h1,.lead,.hero-lead,p,.faq-item summary,.plan-desc{overflow-wrap:break-word;word-break:break-word}
+.lead,.hero-lead,p,.faq-item summary,.plan-desc{overflow-wrap:break-word;word-break:break-word}
 
 @media (max-width:600px){
   /* Stat-Band einspaltig stapeln */
