@@ -582,7 +582,7 @@ html,body{overflow-x:hidden;max-width:100%}
   display:flex; flex-direction:column; align-items:center; justify-content:center;
   gap:1.7rem; background:#ffffff;
   /* Overlay blendet am Ende der Sequenz aus (auch ohne JS) */
-  animation:introOut .85s var(--ease) 3.05s forwards;
+  animation:introOut .85s var(--ease) 4.05s forwards;
 }
 .intro-mark{
   width:min(620px,74vw); height:auto;

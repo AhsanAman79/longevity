@@ -21,8 +21,8 @@
       intro.style.visibility = 'hidden';
       setTimeout(function () { if (intro.parentNode) intro.parentNode.removeChild(intro); }, 500);
     }
-    // Sequenz endet per CSS bei ~3.9s → danach aufräumen & Scroll freigeben
-    var t = setTimeout(endIntro, 3900);
+    // Sequenz endet per CSS bei ~4.9s → danach aufräumen & Scroll freigeben
+    var t = setTimeout(endIntro, 4900);
     // Klick/Tap überspringt das Intro
     intro.addEventListener('click', function () { clearTimeout(t); endIntro(); });
   })();
