@@ -144,10 +144,10 @@ img{max-width:100%;display:block}
 .hero-tile::after{content:"";position:absolute;inset:0;
   background:linear-gradient(180deg,transparent 55%,rgba(22,24,26,.28))}
 /* Portraits (Querformat-Quellen → Bildposition auf Gesicht getrimmt) */
-.hero-tile.t1{aspect-ratio:3/4;background-image:url("assets/hero-p1.png");background-position:center 30%}
-.hero-tile.t2{aspect-ratio:4/5;background-image:url("assets/hero-p2.png");background-position:62% 28%}
-.hero-tile.t3{aspect-ratio:4/5;background-image:url("assets/hero-p3.png");background-position:58% 34%}
-.hero-tile.t4{aspect-ratio:3/4;background-image:url("assets/hero-p4.png");background-position:56% 30%}
+.hero-tile.t1{aspect-ratio:3/4;background-image:url("assets/hero-p1.webp");background-position:center 30%}
+.hero-tile.t2{aspect-ratio:4/5;background-image:url("assets/hero-p2.webp");background-position:62% 28%}
+.hero-tile.t3{aspect-ratio:4/5;background-image:url("assets/hero-p3.webp");background-position:58% 34%}
+.hero-tile.t4{aspect-ratio:3/4;background-image:url("assets/hero-p4.webp");background-position:56% 30%}
 
 @media (min-width:1001px){
   .hero-in{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
@@ -190,12 +190,12 @@ img{max-width:100%;display:block}
 
 /* Bild-Hintergrund: Auswertung (dunkel) */
 #auswertung{
-  background-image:linear-gradient(rgba(22,24,26,.82),rgba(22,24,26,.88)),url("assets/auswertung.png");
+  background-image:linear-gradient(rgba(22,24,26,.82),rgba(22,24,26,.88)),url("assets/auswertung.webp");
   background-size:cover;background-position:center center;background-attachment:scroll;
 }
 /* Bild-Hintergrund: Mitgliedschaften/Preise (dunkel) */
 #preise{
-  background-image:linear-gradient(rgba(22,24,26,.80),rgba(22,24,26,.87)),url("assets/mitgliedschaften.png");
+  background-image:linear-gradient(rgba(22,24,26,.80),rgba(22,24,26,.87)),url("assets/mitgliedschaften.webp");
   background-size:cover;background-position:center center;background-attachment:scroll;
 }
 /* L8 — dezentes Bildband (Zell-Wissenschaft) */
@@ -204,7 +204,7 @@ img{max-width:100%;display:block}
 /* Epigenetik — subtile Hintergrund-Textur (hell) */
 .epi-sec{position:relative;overflow:hidden}
 .epi-sec::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
-  background:url("assets/epigenetik.png") no-repeat right center;background-size:cover;opacity:.16}
+  background:url("assets/epigenetik.webp") no-repeat right center;background-size:cover;opacity:.16}
 .epi-sec>.wrap{position:relative;z-index:1}
 
 /* Vollbreites Bildband (Natur) — Trenner zwischen Textsektionen */
@@ -214,7 +214,7 @@ img{max-width:100%;display:block}
   background-color:var(--oak);
   background-image:
     linear-gradient(180deg,rgba(22,24,26,.04),rgba(22,24,26,.20)),
-    url("assets/band-natur.png");
+    url("assets/band-natur.webp");
   background-size:cover;
   background-position:center 45%;
   background-repeat:no-repeat;
@@ -224,7 +224,7 @@ img{max-width:100%;display:block}
   min-height:clamp(360px,58vh,660px);
   background-image:
     linear-gradient(180deg,rgba(22,24,26,.06),rgba(22,24,26,.26)),
-    url("assets/band-usp.png");
+    url("assets/band-usp.webp");
   background-position:center 40%;
 }
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:2.4rem}
@@ -250,11 +250,11 @@ h2.big{margin-bottom:.4rem}
 .slot:hover{flex-grow:3.2}
 .slot span{position:absolute;left:18px;bottom:18px;z-index:2;color:var(--porcelain);letter-spacing:.14em}
 .slot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(22,24,26,.55))}
-.slot.s1{background-image:url("assets/s1.png")}
-.slot.s2{background-image:url("assets/s2.png")}
-.slot.s3{background-image:url("assets/s3.png")}
-.slot.s4{background-image:url("assets/s4.png")}
-.slot.s5{background-image:url("assets/s5.png")}
+.slot.s1{background-image:url("assets/s1.webp")}
+.slot.s2{background-image:url("assets/s2.webp")}
+.slot.s3{background-image:url("assets/s3.webp")}
+.slot.s4{background-image:url("assets/s4.webp")}
+.slot.s5{background-image:url("assets/s5.webp")}
 
 /* ---------- AUSWERTUNG (dark USP) ---------- */
 .board{display:flex;flex-wrap:wrap;gap:.6rem;margin:2.4rem 0 1rem}
@@ -442,6 +442,32 @@ body.has-cursor .cursor-glow{opacity:1}
 .gauge-mark{position:absolute;top:50%;left:0;width:2px;height:18px;background:var(--ink);transform:translate(-50%,-50%);opacity:0;transition:opacity .6s .8s var(--ease)}
 .reveal.in .gauge-mark{opacity:.5;left:var(--at)}
 .gauge-note{margin-top:.4rem;color:var(--greige);letter-spacing:.08em;text-transform:none;font-size:.66rem}
+
+/* ---------- L8 INDEX (Kern-USP) ---------- */
+.l8x-sec{background:linear-gradient(180deg,var(--porcelain),#efe7d8)}
+.l8x{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,5rem);align-items:center;margin-top:2rem}
+.l8x-copy .lead+.lead{margin-top:1rem}
+.l8x-dims-h{color:var(--antique);margin:1.8rem 0 .8rem;letter-spacing:.06em;text-transform:none}
+.l8x-dims{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0}
+.l8x-dims li{font-family:var(--mono);font-size:.76rem;letter-spacing:.03em;color:var(--graphite);
+  border:1px solid var(--line);padding:.45rem .8rem;background:rgba(255,255,255,.55)}
+.l8x-viz{display:flex;flex-direction:column;align-items:center;gap:2rem}
+.l8ring{position:relative;width:min(280px,72vw);aspect-ratio:1;border-radius:50%;
+  background:conic-gradient(var(--gold) calc(var(--val,70)*1%),rgba(169,158,140,.22) 0);
+  box-shadow:0 30px 70px -30px rgba(176,138,70,.5)}
+.l8ring::after{content:"";position:absolute;inset:18px;border-radius:50%;
+  background:#f3ecdf;box-shadow:inset 0 2px 24px rgba(176,138,70,.14)}
+.l8ring-in{position:absolute;inset:0;display:grid;place-content:center;text-align:center;z-index:1}
+.l8ring-in b{font-family:var(--mono);font-size:clamp(3rem,2rem + 3vw,4.4rem);font-weight:500;color:var(--ink);line-height:1}
+.l8ring-in .mono{color:var(--antique);margin-top:.55rem;font-size:.7rem;letter-spacing:.16em;line-height:1.5}
+.l8traj{display:flex;align-items:flex-start;gap:1rem;justify-content:center}
+.l8pt{text-align:center;min-width:66px}
+.l8pt b{display:block;font-family:var(--mono);font-size:1.7rem;font-weight:500;color:var(--graphite);line-height:1}
+.l8pt.gold b{color:var(--gold)}
+.l8pt .mono{color:var(--antique);font-size:.62rem;letter-spacing:.1em;margin-top:.4rem;display:block}
+.l8arrow{color:var(--gold);font-size:1.1rem;align-self:center;margin-top:-.6rem}
+.l8x-note{margin-top:2.6rem;color:var(--greige);letter-spacing:.03em;text-transform:none;font-size:.72rem;max-width:82ch}
+@media (max-width:1000px){.l8x{grid-template-columns:1fr;gap:2.6rem}}
 
 /* FAQ Accordion */
 .faq{margin-top:2rem;border-top:1px solid var(--line)}
