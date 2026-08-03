@@ -8,7 +8,7 @@
   (function initIntro() {
     var intro = document.getElementById('intro');
     if (!intro) return;
-    if (reduceMotion) { if (intro.parentNode) intro.parentNode.removeChild(intro); return; }
+    // Intro wird bewusst IMMER gezeigt — auch bei prefers-reduced-motion (erzwungen auf Wunsch).
     document.body.classList.add('intro-active');
     var finished = false;
     function endIntro() {
