@@ -717,10 +717,13 @@ body.intro-active{overflow:hidden}
   100%{opacity:0; visibility:hidden}
 }
 
-/* Reduzierte Bewegung: kein Intro */
+/* Reduzierte Bewegung: Intro trotzdem zeigen — sanftes Fade (garantiert sichtbar, kein starkes Motion) */
 @media (prefers-reduced-motion: reduce){
-  .intro{display:none}
+  .intro{animation:introOut .6s ease 2.1s forwards}
+  .intro-mark{animation:introFade .6s ease .1s both; transform:none}
+  .intro-line{animation:introFade .5s ease .5s both; transform:none}
 }
+@keyframes introFade{from{opacity:0} to{opacity:1}}
 
 
 /* ---------- Scroll-to-Top-Button ---------- */
