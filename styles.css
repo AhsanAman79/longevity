@@ -248,7 +248,7 @@ h2.big{margin-bottom:.4rem}
 .slot{position:relative;flex:1;overflow:hidden;transition:flex-grow .55s var(--ease);cursor:pointer;
   background-color:var(--oak);background-size:cover;background-position:center;background-repeat:no-repeat}
 .slot:hover{flex-grow:3.2}
-.slot span{position:absolute;left:18px;bottom:18px;z-index:2;color:var(--porcelain);letter-spacing:.14em}
+.slot span.mono{position:absolute;left:18px;bottom:18px;z-index:2;color:var(--porcelain);letter-spacing:.14em}
 .slot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(22,24,26,.55))}
 .slot.s1{background-image:url("assets/s1.webp")}
 .slot.s2{background-image:url("assets/s2.webp")}
@@ -780,3 +780,55 @@ body.intro-active{overflow:hidden}
 .legal .todo{font-size:.85rem;color:var(--antique);background:rgba(176,138,70,.07);
   border-left:3px solid var(--gold);padding:.9rem 1rem;margin:1.4rem 0;border-radius:0}
 .legal .updated{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;color:var(--greige);text-transform:none;margin-top:2.4rem}
+
+/* ============================================================
+   KI-KENNZEICHNUNG (EU KI-VO / AI Act, Art. 50 — Transparenz)
+   Sichtbar „KI" (Ecke) + unsichtbar maschinenlesbar (data/aria/sr-only).
+   ============================================================ */
+/* Container-Kontext: Kennzeichnung skaliert proportional zur Bildgröße */
+.hero-tile,.slot,.imgband,.l8-visual{container-type:size}
+
+.ai-badge{
+  position:absolute;
+  left:auto;
+  top:auto;
+  right:5px;
+  bottom:5px;
+  width:auto;
+  max-width:max-content;
+  z-index:6;
+  font-family:var(--mono);
+  /* proportional zur kleineren Bildkante, mit Ober-/Untergrenze */
+  font-size:clamp(.5rem, 2.6cqmin, .78rem);
+  line-height:1;
+  letter-spacing:.02em;
+  color:rgba(246,243,238,.94);
+  background:rgba(22,24,26,.5);
+  -webkit-backdrop-filter:blur(3px);
+  backdrop-filter:blur(3px);
+  /* Kasten umschließt „KI" eng — nicht breiter als das Wort */
+  padding:.1em .22em;
+  border:.5px solid rgba(246,243,238,.28);
+  border-radius:2px;
+  pointer-events:none;
+  user-select:none;
+  white-space:nowrap;
+}
+/* Portraits (Hero): bewusst etwas kleiner */
+.hero-tile .ai-badge{
+  font-size:clamp(.42rem, 3cqmin, .58rem);
+  right:4px;
+  bottom:4px;
+  padding:.08em .2em;
+}
+
+/* Unsichtbar, aber maschinen-/screenreader-lesbar */
+.sr-only{
+  position:absolute!important;
+  width:1px;height:1px;
+  padding:0;margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
