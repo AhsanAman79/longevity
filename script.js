@@ -1,4 +1,4 @@
-/* Longevity (L8ngevity) — Interaktionen */
+/* L8ngevity — Interaktionen */
 (function () {
   'use strict';
 

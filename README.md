@@ -1,6 +1,6 @@
-# Longevity — Website (One-Pager)
+# L8ngevity — Website (One-Pager)
 
-Moderne, flüssige Single-Page-Website für die **Longevity Klinik & VIP Members Club**, Frankfurt. Marke stilisiert **„L8ngevity"** (das „o" ist ein goldenes **8** aus Unendlichzeichen + DNA-Strang). Claim: **„Entspannt verjüngen."** Statisches HTML/CSS/JS, keine Build-Tools.
+Moderne, flüssige Single-Page-Website für die **L8ngevity Klinik & VIP Members Club**, Frankfurt. Marke stilisiert **„L8ngevity"** (das „o" ist ein goldenes **8** aus Unendlichzeichen + DNA-Strang). Claim: **„Entspannt verjüngen."** Statisches HTML/CSS/JS, keine Build-Tools.
 
 ## Stil & Technik
 - **Fonts:** Hanken Grotesk (Headlines/Body) + IBM Plex Mono (Labels/Eyebrows/Daten) + Syne (Menü/Buttons) — via Google Fonts.

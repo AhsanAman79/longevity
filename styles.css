@@ -1,11 +1,11 @@
 /* ============================================================
-   LONGEVITY (L8ngevity) — Longevity Klinik & VIP Members Club
+   L8ngevity — L8ngevity Klinik & VIP Members Club
    Design-System (eigene Marke)
    Fonts: Hanken Grotesk (Display/Body) · IBM Plex Mono (Labels)
    ============================================================ */
 
 :root{
-  /* Palette (Longevity) */
+  /* Palette (L8ngevity) */
   --porcelain:#F6F3EE;
   --sand:#E8DCC7;
   --oak:#C9B08A;
@@ -659,7 +659,7 @@ html,body{overflow-x:hidden;max-width:100%}
 
 
 /* ============================================================
-   v5 — Rebrand Longevity: Logo_8 als dezentes Wasserzeichen
+   v5 — Rebrand L8ngevity: Logo_8 als dezentes Wasserzeichen
    ============================================================ */
 .wm8{position:absolute;z-index:0;pointer-events:none;height:clamp(320px,52vh,600px);width:auto;
   opacity:.06;filter:saturate(1.05)}
