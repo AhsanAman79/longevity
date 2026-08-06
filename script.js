@@ -160,4 +160,58 @@
   /* ---- Jahr im Footer ---- */
   var yr = document.getElementById('year');
   if (yr) yr.textContent = new Date().getFullYear();
+
+  /* ---- Kontaktformular ---- */
+  (function initForm() {
+    var form = document.getElementById('applyForm');
+    if (!form) return;
+    // Absende-Endpunkt: LEER = E-Mail-Fallback (mailto). Sobald ein Dienst/eigener Handler
+    // eingerichtet ist, hier dessen URL eintragen (z. B. Formspree/Web3Forms/eigener Endpoint).
+    var CONTACT_ENDPOINT = '';
+    var CONTACT_MAILTO = 'kontakt@l8ngevity.de';
+    var statusEl = document.getElementById('formStatus');
+    function setStatus(msg, state) {
+      if (!statusEl) return;
+      statusEl.textContent = msg || '';
+      statusEl.classList.toggle('ok', state === 'ok');
+      statusEl.classList.toggle('err', state === 'err');
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var hp = form.querySelector('[name="_gotcha"]');
+      if (hp && hp.value) return; // Spam-Bot: still verwerfen
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      var data = new FormData(form);
+      // Fallback ohne Backend: vorbefüllte E-Mail öffnen
+      if (!CONTACT_ENDPOINT) {
+        var tier = data.get('tier') || '';
+        var subj = encodeURIComponent('Anfrage Mitgliedschaft' + (tier ? ' · ' + tier : ''));
+        var body = encodeURIComponent(
+          'Name: ' + (data.get('vorname') || '') + ' ' + (data.get('nachname') || '') + '\n' +
+          'E-Mail: ' + (data.get('email') || '') + '\n' +
+          'Interesse: ' + tier + '\n\n' +
+          (data.get('nachricht') || '')
+        );
+        window.location.href = 'mailto:' + CONTACT_MAILTO + '?subject=' + subj + '&body=' + body;
+        setStatus('Dein E-Mail-Programm öffnet sich mit der Anfrage. Falls nicht, schreibe an ' + CONTACT_MAILTO + '.', 'ok');
+        return;
+      }
+      var btn = form.querySelector('button[type="submit"]');
+      var label = btn ? btn.innerHTML : '';
+      if (btn) { btn.disabled = true; btn.textContent = 'Wird gesendet …'; }
+      setStatus('Wird gesendet …');
+      fetch(CONTACT_ENDPOINT, { method: 'POST', headers: { 'Accept': 'application/json' }, body: data })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+        .then(function () {
+          form.reset();
+          setStatus('Danke — deine Anfrage ist eingegangen. Wir melden uns persönlich.', 'ok');
+        })
+        .catch(function () {
+          setStatus('Senden fehlgeschlagen. Bitte schreibe direkt an ' + CONTACT_MAILTO + '.', 'err');
+        })
+        .finally(function () {
+          if (btn) { btn.disabled = false; btn.innerHTML = label; }
+        });
+    });
+  })();
 })();

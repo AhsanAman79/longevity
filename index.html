@@ -577,13 +577,13 @@
     <p class="eyebrow reveal"><i></i>Die Aufnahme</p>
     <h2 class="big reveal">Alles beginnt<br><span class="gold">mit einem Wert.</span></h2>
     <p class="lead reveal d1">Die Aufnahme bei L8ngevity ist bewusst begrenzt und wird persönlich geprüft. Hinterlasse deine Daten — wir melden uns mit dem nächsten Schritt.</p>
-    <form class="apply reveal d1" onsubmit="return false" novalidate>
+    <form id="applyForm" class="apply reveal d1" novalidate>
       <div class="row">
-        <input type="text" name="vorname" placeholder="Vorname" autocomplete="given-name">
-        <input type="text" name="nachname" placeholder="Nachname" autocomplete="family-name">
+        <input type="text" name="vorname" placeholder="Vorname" autocomplete="given-name" required>
+        <input type="text" name="nachname" placeholder="Nachname" autocomplete="family-name" required>
       </div>
       <div class="row">
-        <input type="email" name="email" placeholder="E-Mail" autocomplete="email">
+        <input type="email" name="email" placeholder="E-Mail" autocomplete="email" required>
         <select name="tier" aria-label="Mitgliedschaft">
           <option value="">Interesse an …</option>
           <option>Essential</option>
@@ -593,8 +593,12 @@
           <option>Founding</option>
         </select>
       </div>
+      <textarea name="nachricht" rows="3" placeholder="Deine Nachricht (optional)"></textarea>
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:0;height:0;opacity:0">
+      <label class="consent"><input type="checkbox" name="consent" required> Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen und willige ein, dass meine Angaben zur Bearbeitung meiner Anfrage gespeichert und verarbeitet werden.</label>
       <button class="btn btn-solid wide" type="submit">Anfrage senden <span>→</span></button>
-      <p class="form-note mono">Persönliche Prüfung statt Verkauf · Demo-Formular, an DSGVO-konformen Versand anzubinden.</p>
+      <p class="form-status mono" id="formStatus" role="status" aria-live="polite"></p>
+      <p class="form-note mono">Persönliche Prüfung statt Verkauf. Keine Weitergabe an Dritte.</p>
     </form>
   </div>
 </section>

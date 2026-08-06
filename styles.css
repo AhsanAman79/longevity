@@ -331,6 +331,15 @@ h2.big{margin-bottom:.4rem}
 .apply input:focus,.apply select:focus{outline:0;border-color:var(--gold)}
 .apply input::placeholder{color:var(--greige)}
 .form-note{margin-top:1rem;color:var(--antique);letter-spacing:.06em;text-transform:none;font-size:.7rem}
+.apply textarea{width:100%;font-family:var(--sans);font-size:1rem;color:var(--ink);background:rgba(255,255,255,.6);border:1px solid var(--line);padding:.95rem 1rem;border-radius:0;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:border-color .2s;resize:vertical;margin-bottom:1rem}
+.apply textarea:focus{outline:0;border-color:var(--gold)}
+.apply textarea::placeholder{color:var(--greige)}
+.consent{display:flex;gap:.6rem;align-items:flex-start;margin:.1rem 0 1.1rem;font-size:.8rem;line-height:1.5;color:var(--graphite);letter-spacing:normal;text-transform:none}
+.consent input{flex:0 0 auto;width:1.05rem;height:1.05rem;margin-top:.15rem;accent-color:var(--gold)}
+.consent a{color:var(--antique);text-decoration:underline}
+.form-status{margin-top:.9rem;min-height:1.1em;font-size:.8rem;letter-spacing:.04em;text-transform:none}
+.form-status.ok{color:var(--gold)}
+.form-status.err{color:#b23b3b}
 
 /* ---------- FOOTER ---------- */
 .ftr{background:var(--ink);color:var(--porcelain);padding:4rem 0 2rem}
