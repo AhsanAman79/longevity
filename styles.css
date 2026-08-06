@@ -557,6 +557,7 @@ body.has-cursor .cursor-glow{opacity:1}
 .plan-feat{list-style:none;margin:1.2rem 0 0;padding-top:1.2rem;border-top:1px solid rgba(246,243,238,.14);display:grid;gap:.55rem}
 .plan-feat li{position:relative;padding-left:1.4rem;font-size:.86rem;color:rgba(246,243,238,.78);line-height:1.4}
 .plan-feat li::before{content:"✓";position:absolute;left:0;top:0;color:var(--gold);font-weight:700;font-size:.8rem}
+.plan-feat li.plus::before{content:"+";font-size:.95rem;top:-.02rem}
 .plan.featured .plan-feat{border-top-color:rgba(22,24,26,.12)}
 .plan.featured .plan-feat li{color:var(--graphite)}
 
