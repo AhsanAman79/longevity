@@ -336,6 +336,7 @@ h2.big{margin-bottom:.4rem}
 .apply textarea::placeholder{color:var(--greige)}
 .consent{display:flex;gap:.6rem;align-items:flex-start;margin:.1rem 0 1.1rem;font-size:.8rem;line-height:1.5;color:var(--graphite);letter-spacing:normal;text-transform:none}
 .consent input{flex:0 0 auto;width:1.05rem;height:1.05rem;margin-top:.15rem;accent-color:var(--gold)}
+.consent span{flex:1;min-width:0}
 .consent a{color:var(--antique);text-decoration:underline}
 .form-status{margin-top:.9rem;min-height:1.1em;font-size:.8rem;letter-spacing:.04em;text-transform:none}
 .form-status.ok{color:var(--gold)}
